@@ -8,7 +8,7 @@ export const site = {
   title: "Samad Alakbarov — Fullstack Developer",
   description:
     "Fullstack developer in Baku. React and Next.js interfaces for fintech, AI and education products, backed by Node.js and NestJS.",
-  url: "https://samad-alakbarov.vercel.app",
+  url: "https://alakbaroff.com",
   locale: "en_US",
   keywords: [
     "Samad Alakbarov",

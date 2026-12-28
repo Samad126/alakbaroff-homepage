@@ -12,7 +12,7 @@ export function Experience() {
         </Reveal>
         <ol className="rows">
           {experience.map((r) => (
-            <li key={r.org} className="row" data-cursor="">
+            <li key={`${r.org}-${r.when}`} className="row" data-cursor="">
               <div className="row-main">
                 <ArrowRight className="row-arrow" size={36} aria-hidden="true" />
                 <div className="row-text">

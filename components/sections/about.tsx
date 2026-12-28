@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { bio, educationItems, languages, portraitFull } from "@/lib/data";
+import { bio, certificates, educationItems, languages, portraitFull } from "@/lib/data";
 import { Reveal } from "@/components/reveal";
 
 export function About() {
@@ -28,6 +28,12 @@ export function About() {
             <li>
               <strong>Languages</strong>
               <span className="muted">{languages.map((l) => `${l.name} (${l.level})`).join(" · ")}</span>
+            </li>
+            <li>
+              <strong>Certificates</strong>
+              {certificates.map((c) => (
+                <span className="muted" key={c.name}>{c.name} — {c.issuer}, {c.when}</span>
+              ))}
             </li>
           </ul>
           <a className="mini-link" href="/Samad_Alakbarov_CV.pdf" download>
