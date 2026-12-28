@@ -1,11 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { person } from "@/lib/data";
 
-const syne = Syne({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-syne" });
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-inter" });
+// Font files come from npm, so the build never depends on Google Fonts.
+const syne = localFont({
+  src: "../node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2",
+  weight: "400 800",
+  variable: "--font-syne",
+});
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -10,6 +10,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/syne": "^6.0.0",
     "lucide-react": "^1.69.0",
     "motion": "^14.9.1",
     "next": "15.5.20",
