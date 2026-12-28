@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { person, projects } from "@/lib/data";
+import type { ResponsiveImage } from "@/lib/images";
 import { Reveal } from "@/components/reveal";
 
 type Project = {
@@ -8,7 +9,7 @@ type Project = {
   result: string;
   tags: readonly string[];
   href?: string;
-  image?: string;
+  image?: ResponsiveImage;
 };
 
 function Card({ p, i }: { p: Project; i: number }) {
@@ -17,7 +18,13 @@ function Card({ p, i }: { p: Project; i: number }) {
       <div className="card-img">
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="card-img-inner card-shot" src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+          <img
+            className="card-img-inner card-shot"
+            {...p.image}
+            sizes="(max-width: 767px) 100vw, 600px"
+            alt={`${p.title} screenshot`}
+            loading="lazy"
+          />
         ) : (
           <div className="card-img-inner">
             <span className="card-num">{String(i + 1).padStart(2, "0")}</span>

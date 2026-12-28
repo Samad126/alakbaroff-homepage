@@ -4,6 +4,8 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { converterShot, nextudyShot } from "@/lib/images";
+
 export const person = {
   name: "Samad Alakbarov",
   role: "Fullstack developer — Baku, Azerbaijan",
@@ -24,10 +26,6 @@ export const navLinks = [
   { href: "#skills", label: "Skills" },
   { href: "#about", label: "About" },
 ] as const;
-
-/** Background-removed cut-outs live in public/. */
-export const portrait = "/portrait.png";
-export const portraitFull = "/portrait-full.png";
 
 export const marquee = [
   "React", "Next.js", "TypeScript", "NestJS", "Node.js", "Redux Toolkit", "Zustand",
@@ -63,7 +61,7 @@ export const projects = [
     result: "Generates flashcards, questions and quizzes from uploaded study materials, with document-grounded chat, role-based workspaces and Google sign-in.",
     tags: ["NestJS", "Next.js", "Gemini API"],
     href: "https://nextudy.alakbaroff.com",
-    image: "/project-nextudy.png",
+    image: nextudyShot,
   },
   {
     client: "Personal project · Live",
@@ -71,7 +69,7 @@ export const projects = [
     result: "Converts documents, PDFs, audio and video. No account, and nothing is kept.",
     tags: ["Next.js", "Documents", "Audio & video"],
     href: "https://converter.alakbaroff.com",
-    image: "/project-converter.png",
+    image: converterShot,
   },
   {
     client: "KODAZE LTD",

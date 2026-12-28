@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
-import { bio, certificates, educationItems, languages, portraitFull } from "@/lib/data";
+import { bio, certificates, educationItems, languages } from "@/lib/data";
+import { portraitFull } from "@/lib/images";
 import { Reveal } from "@/components/reveal";
 
 export function About() {
@@ -9,7 +10,7 @@ export function About() {
         <Reveal>
           <div className="frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={portraitFull} alt="Samad Alakbarov" />
+            <img {...portraitFull} sizes="(max-width: 767px) 90vw, 460px" alt="Samad Alakbarov" loading="lazy" />
           </div>
         </Reveal>
         <Reveal delay={0.1}>

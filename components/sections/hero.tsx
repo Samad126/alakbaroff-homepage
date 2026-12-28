@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { portrait } from "@/lib/data";
+import { portrait } from "@/lib/images";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const lines = ["SAMAD", "ALAKBAROV"];
@@ -40,7 +40,12 @@ export function Hero() {
           transition={{ duration: 1.2, ease, delay: 0.3 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={portrait} alt="Samad Alakbarov" />
+          <img
+            {...portrait}
+            sizes="(max-width: 767px) 74vw, clamp(115px, calc((100vw - 80px) * 0.197), 348px)"
+            alt="Samad Alakbarov"
+            fetchPriority="high"
+          />
         </motion.div>
         </div>
         <Name front />

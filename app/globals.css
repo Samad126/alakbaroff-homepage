@@ -6,7 +6,8 @@
   --muted-foreground: hsl(30, 4%, 58%);
   --border: hsl(0, 0%, 16%);
   --card: hsl(0, 0%, 9%);
-  --display: "Syne", system-ui, sans-serif;
+  --display: var(--font-syne), system-ui, sans-serif;
+  --sans: var(--font-inter), system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
@@ -16,7 +17,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font: 300 18px/1.7 "Inter", system-ui, sans-serif;
+  font: 300 18px/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -28,32 +29,32 @@ img { max-width: 100%; display: block; }
 
 .wrap { max-width: 1280px; margin: 0 auto; padding-inline: 2.5rem; }
 .section { padding-block: 8rem; }
-.label { display: block; font: 500 11px/1 "Inter", sans-serif; text-transform: uppercase; letter-spacing: 0.24em; color: var(--primary); margin-bottom: 1.5rem; }
+.label { display: block; font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.24em; color: var(--primary); margin-bottom: 1.5rem; }
 h2 { font: 600 clamp(30px, 4vw, 60px)/1.05 var(--display); letter-spacing: -0.02em; margin-bottom: 3rem; }
 h2 em { color: var(--primary); font-style: normal; }
 h3 { font: 600 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
 .muted { color: var(--muted-foreground); }
 .body { margin-bottom: 1.25rem; }
-.mini-link { display: inline-flex; gap: .5rem; align-items: center; font: 500 12px/1 "Inter"; text-transform: uppercase; letter-spacing: .16em; color: var(--primary); }
+.mini-link { display: inline-flex; gap: .5rem; align-items: center; font: 500 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .16em; color: var(--primary); }
 .mini-link:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* cursor */
 .cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; }
-.cursor-dot { transform: translate(-50%, -50%); background: #fff; color: #000; border-radius: 50%; display: grid; place-items: center; font: 500 11px/1 "Inter"; text-transform: uppercase; letter-spacing: .1em; }
+.cursor-dot { transform: translate(-50%, -50%); background: #fff; color: #000; border-radius: 50%; display: grid; place-items: center; font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em; }
 
 /* nav */
 .nav { position: fixed; inset: 0 0 auto 0; height: 72px; z-index: 50; display: flex; align-items: center; justify-content: flex-end; gap: 2.5rem; padding-inline: 2.5rem; }
 .nav-links { display: flex; gap: 2.5rem; }
-.nav-links a { font: 500 11px/1 "Inter"; text-transform: uppercase; letter-spacing: .24em; transition: color .3s; }
+.nav-links a { font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; transition: color .3s; }
 .nav-links a:hover { color: var(--primary); }
-.pill { background: var(--primary); color: var(--primary-foreground); padding: .7rem 1.3rem; border-radius: 999px; font: 500 11px/1 "Inter"; text-transform: uppercase; letter-spacing: .18em; }
+.pill { background: var(--primary); color: var(--primary-foreground); padding: .7rem 1.3rem; border-radius: 999px; font: 500 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .18em; }
 .menu-btn { display: none; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: 50%; color: var(--foreground); padding: 0; flex-shrink: 0; }
 .nav { transition: background .3s, backdrop-filter .3s; }
 .nav.stuck { background: hsl(0 0% 6% / .78); backdrop-filter: blur(12px); }
 .overlay { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 2rem 1.5rem; }
 .overlay-line { display: block; overflow: hidden; }
 .overlay a { display: block; font: 800 clamp(2.2rem, 11vw, 3.4rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
-.overlay a small { font: 500 11px/1 "Inter"; letter-spacing: .24em; color: var(--primary); margin-right: 1rem; vertical-align: middle; }
+.overlay a small { font: 500 11px/1 var(--sans); letter-spacing: .24em; color: var(--primary); margin-right: 1rem; vertical-align: middle; }
 .overlay .close { position: absolute; top: 14px; right: 1.25rem; display: grid; }
 
 /* hero */
@@ -81,7 +82,7 @@ h3 { font: 600 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
 
 /* what */
 .what { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
-.what-title { margin-bottom: 1rem; font-size: 2rem; }
+.what-title { font: 600 2rem/1.2 var(--display); letter-spacing: -0.01em; margin-bottom: 1rem; }
 .what .body { color: var(--muted-foreground); }
 
 /* experience rows */
@@ -107,7 +108,7 @@ h3 { font: 600 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
 .card:hover .card-img-inner { transform: scale(1.05); }
 .card-num { font: 800 clamp(4rem, 9vw, 8rem)/.8 var(--display); color: var(--primary); }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-.tags li { border: 1px solid var(--border); border-radius: 999px; padding: .3rem .8rem; font: 400 12px/1.2 "Inter"; color: var(--muted-foreground); }
+.tags li { border: 1px solid var(--border); border-radius: 999px; padding: .3rem .8rem; font: 400 12px/1.2 var(--sans); color: var(--muted-foreground); }
 
 /* skills */
 .list li { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; padding-block: 1.3rem; border-top: 1px solid var(--border); }
@@ -137,10 +138,10 @@ h3 { font: 600 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
 .contact h2 { margin-bottom: 2.5rem; font-size: clamp(36px, 6vw, 96px); max-width: 14ch; }
 .contact-in { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
 .contact .body { max-width: 30rem; }
-.btn { display: inline-block; margin-top: 1rem; background: var(--primary-foreground); color: var(--foreground); padding: 1rem 1.8rem; border-radius: 999px; font: 500 14px/1 "Inter"; letter-spacing: .04em; word-break: break-all; }
+.btn { display: inline-block; margin-top: 1rem; background: var(--primary-foreground); color: var(--foreground); padding: 1rem 1.8rem; border-radius: 999px; font: 500 14px/1 var(--sans); letter-spacing: .04em; word-break: break-all; }
 
 /* footer */
-.footer { background: #000; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding: 2rem 2.5rem; font: 500 11px/1.4 "Inter"; text-transform: uppercase; letter-spacing: .2em; color: var(--muted-foreground); }
+.footer { background: #000; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding: 2rem 2.5rem; font: 500 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .2em; color: var(--muted-foreground); }
 .footer a:hover { color: var(--primary); }
 
 /* tablet */

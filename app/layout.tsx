@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Syne } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { person } from "@/lib/data";
+
+const syne = Syne({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-syne" });
+const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -72,16 +76,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout applies to every route, so this is not a per-page font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@300;400;500&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${syne.variable} ${inter.variable}`}>
       <body>
         <script
           type="application/ld+json"
